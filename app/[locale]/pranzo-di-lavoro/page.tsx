@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Navigation from "../../components/Navigation";
+import JsonLd from "../../components/JsonLd";
 import { FeatureGrid, PhotoStrip, ServiceDays, WhatsappButton } from "../../components/Business";
 import { businessLunchDays, businessLunchPhotos, businessOffers } from "../../../lib/business";
 import { pageMetadata } from "../../../lib/metadata";
@@ -27,6 +28,7 @@ export default async function LunchPage({ params }: LunchPageProps) {
   return (
     <main className="min-h-screen bg-[#f8f4ef] text-slate-900">
       <Navigation locale={locale} page="lunch" />
+      <JsonLd locale={locale} page="lunch" />
 
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-10 space-y-3 text-center">

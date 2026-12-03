@@ -10,14 +10,12 @@ export async function pageMetadata(
 ): Promise<Metadata> {
   const locale = getLocale((await params).locale);
   const t = translations[locale];
-  const title =
-    page === "home"
-      ? { absolute: `${t.brand.name} · ${t.brand.tagline}` }
-      : { menu: t.menu.heading, lunch: t.lunch.heading, dinners: t.dinners.heading, gallery: t.gallery.heading, festa: t.festa.heading, staff: t.staff.heading, contact: t.contact.heading }[page];
+  // Every title ends with the brand, e.g. "Pranzo di lavoro a Verdello (BG) | Hostaria Germoglio".
+  const title = `${t.meta.titles[page]} | ${t.brand.name}`;
   const description = t.meta[page];
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       canonical: localePath(locale, page),
@@ -28,7 +26,7 @@ export async function pageMetadata(
       siteName: t.brand.name,
       locale: ogLocales[locale],
       url: localePath(locale, page),
-      title: typeof title === "string" ? `${title} | ${t.brand.name}` : title.absolute,
+      title,
       description,
       images: [{ ...shareImage, alt: t.meta.imageAlt }],
     },

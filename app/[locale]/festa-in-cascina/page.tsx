@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Navigation from "../../components/Navigation";
+import JsonLd from "../../components/JsonLd";
 import {
   type FestaEdition,
   type FestaPhoto,
@@ -105,6 +106,7 @@ export default async function FestaPage({ params }: FestaPageProps) {
   return (
     <main className="min-h-screen bg-[#f8f4ef] text-slate-900">
       <Navigation locale={locale} page="festa" />
+      <JsonLd locale={locale} page="festa" />
 
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-10 space-y-3 text-center">

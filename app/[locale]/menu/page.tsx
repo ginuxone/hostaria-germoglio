@@ -1,4 +1,5 @@
 import Navigation from "../../components/Navigation";
+import JsonLd from "../../components/JsonLd";
 import { getLocale, translations } from "../../../lib/translations";
 import { pageMetadata } from "../../../lib/metadata";
 
@@ -18,6 +19,7 @@ export default async function MenuPage({ params }: MenuPageProps) {
   return (
     <main className="min-h-screen bg-[#f8f4ef] text-slate-900">
       <Navigation locale={locale} page="menu" />
+      <JsonLd locale={locale} page="menu" />
 
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-10 space-y-3 text-center">

@@ -1,4 +1,5 @@
 import Navigation from "../../components/Navigation";
+import JsonLd from "../../components/JsonLd";
 import { FeatureGrid, PhotoStrip, ServiceDays, WhatsappButton } from "../../components/Business";
 import { businessOffers, companyDinnerPhotos, dinnerDays } from "../../../lib/business";
 import { pageMetadata } from "../../../lib/metadata";
@@ -23,6 +24,7 @@ export default async function DinnersPage({ params }: DinnersPageProps) {
   return (
     <main className="min-h-screen bg-[#f8f4ef] text-slate-900">
       <Navigation locale={locale} page="dinners" />
+      <JsonLd locale={locale} page="dinners" />
 
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-10 space-y-4 text-center">

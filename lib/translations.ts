@@ -32,7 +32,11 @@ export const pagePaths = {
 
 export const translations: Record<Locale, {
   brand: { name: string; tagline: string };
-  meta: { home: string; menu: string; lunch: string; dinners: string; gallery: string; festa: string; staff: string; contact: string; imageAlt: string };
+  meta: {
+    home: string; menu: string; lunch: string; dinners: string; gallery: string; festa: string; staff: string; contact: string; imageAlt: string;
+    // <title> per page, written for search results: what the page offers and where. The brand name is appended.
+    titles: { home: string; menu: string; lunch: string; dinners: string; gallery: string; festa: string; staff: string; contact: string };
+  };
   nav: { home: string; menu: string; lunch: string; dinners: string; gallery: string; festa: string; staff: string; contact: string };
   hero: { title: string; description: string; button: string };
   about: { heading: string; description: string };
@@ -125,6 +129,16 @@ export const translations: Record<Locale, {
       staff: "Conosci Zoila, Jorge, Renato e Martina: la famiglia italo-peruviana e il team dell'Hostaria Germoglio.",
       contact: "Indirizzo, telefono e orari dell'Hostaria Germoglio, Via Solferino 53, Verdello (BG). Prenota su WhatsApp.",
       imageAlt: "La sala dell'Hostaria Germoglio a Verdello, con la chef Zoila",
+      titles: {
+        home: "Ristorante italo-peruviano a Verdello (BG)",
+        menu: "Menu: cucina bergamasca e peruviana",
+        lunch: "Pranzo di lavoro a Verdello (BG)",
+        dinners: "Cene aziendali e di Natale a Verdello (BG)",
+        gallery: "Foto del ristorante a Verdello",
+        festa: "Festa in cascina a Verdello (BG)",
+        staff: "Il nostro team: una famiglia italo-peruviana",
+        contact: "Contatti e orari, Via Solferino 53, Verdello",
+      },
     },
     nav: { home: "Home", menu: "Menu", lunch: "Pranzo di lavoro", dinners: "Cene aziendali", gallery: "Galleria", festa: "Festa in cascina", staff: "Staff", contact: "Contatti" },
     hero: {
@@ -302,6 +316,16 @@ export const translations: Record<Locale, {
       staff: "Conoce a Zoila, Jorge, Renato y Martina: la familia ítalo-peruana y el equipo de la Hostaria Germoglio.",
       contact: "Dirección, teléfono y horario de la Hostaria Germoglio, Via Solferino 53, Verdello (BG). Reserva por WhatsApp.",
       imageAlt: "El comedor de la Hostaria Germoglio en Verdello, con la chef Zoila",
+      titles: {
+        home: "Restaurante ítalo-peruano en Verdello (BG)",
+        menu: "Menú: cocina de Bérgamo y peruana",
+        lunch: "Almuerzo de trabajo en Verdello (BG)",
+        dinners: "Cenas de empresa y de Navidad en Verdello (BG)",
+        gallery: "Fotos del restaurante en Verdello",
+        festa: "Festa in cascina en Verdello (BG)",
+        staff: "Nuestro equipo: una familia ítalo-peruana",
+        contact: "Contacto y horario, Via Solferino 53, Verdello",
+      },
     },
     nav: { home: "Inicio", menu: "Menú", lunch: "Almuerzo de trabajo", dinners: "Cenas de empresa", gallery: "Galería", festa: "Festa in cascina", staff: "Equipo", contact: "Contacto" },
     hero: {
@@ -479,6 +503,16 @@ export const translations: Record<Locale, {
       staff: "Meet Zoila, Jorge, Renato and Martina: the Italian-Peruvian family and team behind Hostaria Germoglio.",
       contact: "Address, phone and opening hours for Hostaria Germoglio, Via Solferino 53, Verdello (BG). Book a table on WhatsApp.",
       imageAlt: "The dining room at Hostaria Germoglio in Verdello, with chef Zoila",
+      titles: {
+        home: "Italian-Peruvian restaurant in Verdello (BG)",
+        menu: "Menu: Bergamo and Peruvian dishes",
+        lunch: "Business lunch in Verdello (BG)",
+        dinners: "Company and Christmas dinners in Verdello (BG)",
+        gallery: "Restaurant photos in Verdello",
+        festa: "Festa in cascina: farm festival in Verdello",
+        staff: "Our team: an Italian-Peruvian family",
+        contact: "Contact and opening hours, Verdello (BG)",
+      },
     },
     nav: { home: "Home", menu: "Menu", lunch: "Business lunch", dinners: "Company dinners", gallery: "Gallery", festa: "Festa in cascina", staff: "Team", contact: "Contact" },
     hero: {
