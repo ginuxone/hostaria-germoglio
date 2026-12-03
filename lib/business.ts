@@ -13,8 +13,8 @@ export const businessOffers = {
     acceptsMealVouchers: false,
   },
   dinners: {
-    // Largest group the dining room can seat, e.g. 60. null hides it.
-    maxGuests: null as number | null,
+    // Largest group the dining room can seat. null hides it.
+    maxGuests: 60 as number | null,
   },
 };
 
