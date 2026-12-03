@@ -5,7 +5,7 @@ import { FeatureGrid, PhotoStrip, ServiceDays, WhatsappButton } from "../../comp
 import { businessLunchDays, businessLunchPhotos, businessOffers } from "../../../lib/business";
 import { pageMetadata } from "../../../lib/metadata";
 import { localePath, whatsappUrl } from "../../../lib/site";
-import { getLocale, translations } from "../../../lib/translations";
+import { requireLocale, translations } from "../../../lib/translations";
 
 interface LunchPageProps {
   params: Promise<{ locale: string }>;
@@ -17,7 +17,7 @@ export function generateMetadata({ params }: LunchPageProps) {
 
 export default async function LunchPage({ params }: LunchPageProps) {
   const { locale: localeParam } = await params;
-  const locale = getLocale(localeParam);
+  const locale = requireLocale(localeParam);
   const t = translations[locale];
   const { price, acceptsMealVouchers } = businessOffers.lunch;
   const tags = [

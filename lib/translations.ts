@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 import type { GalleryCategory } from "./gallery";
 
 export type Locale = "it" | "es" | "en";
@@ -679,6 +681,12 @@ export const translations: Record<Locale, {
     },
   },
 };
+
+// For pages: the URL's locale, or a 404 for any other value (e.g. /fr/menu).
+export function requireLocale(value: string): Locale {
+  if (!(locales as readonly string[]).includes(value)) notFound();
+  return value as Locale;
+}
 
 export function getLocale(value: string | string[] | undefined): Locale {
   if (typeof value !== "string") return "it";

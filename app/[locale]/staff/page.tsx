@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Navigation from "../../components/Navigation";
 import JsonLd from "../../components/JsonLd";
-import { getLocale, translations } from "../../../lib/translations";
+import { requireLocale, translations } from "../../../lib/translations";
 import { pageMetadata } from "../../../lib/metadata";
 
 interface StaffPageProps {
@@ -14,7 +14,7 @@ export function generateMetadata({ params }: StaffPageProps) {
 
 export default async function StaffPage({ params }: StaffPageProps) {
   const { locale: localeParam } = await params;
-  const locale = getLocale(localeParam);
+  const locale = requireLocale(localeParam);
   const t = translations[locale];
 
   return (

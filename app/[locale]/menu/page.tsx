@@ -1,6 +1,6 @@
 import Navigation from "../../components/Navigation";
 import JsonLd from "../../components/JsonLd";
-import { getLocale, translations } from "../../../lib/translations";
+import { requireLocale, translations } from "../../../lib/translations";
 import { pageMetadata } from "../../../lib/metadata";
 
 interface MenuPageProps {
@@ -13,7 +13,7 @@ export function generateMetadata({ params }: MenuPageProps) {
 
 export default async function MenuPage({ params }: MenuPageProps) {
   const { locale: localeParam } = await params;
-  const locale = getLocale(localeParam);
+  const locale = requireLocale(localeParam);
   const t = translations[locale];
 
   return (

@@ -4,7 +4,7 @@ import { FeatureGrid, PhotoStrip, ServiceDays, WhatsappButton } from "../../comp
 import { businessOffers, companyDinnerPhotos, dinnerDays } from "../../../lib/business";
 import { pageMetadata } from "../../../lib/metadata";
 import { whatsappUrl } from "../../../lib/site";
-import { getLocale, translations } from "../../../lib/translations";
+import { requireLocale, translations } from "../../../lib/translations";
 
 interface DinnersPageProps {
   params: Promise<{ locale: string }>;
@@ -16,7 +16,7 @@ export function generateMetadata({ params }: DinnersPageProps) {
 
 export default async function DinnersPage({ params }: DinnersPageProps) {
   const { locale: localeParam } = await params;
-  const locale = getLocale(localeParam);
+  const locale = requireLocale(localeParam);
   const t = translations[locale];
   const { maxGuests } = businessOffers.dinners;
   const quoteUrl = whatsappUrl(t.dinners.whatsappMessage);

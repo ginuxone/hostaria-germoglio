@@ -10,7 +10,7 @@ import {
 } from "../../../lib/festa";
 import { pageMetadata } from "../../../lib/metadata";
 import { whatsappUrl } from "../../../lib/site";
-import { type Locale, getLocale, translations } from "../../../lib/translations";
+import { type Locale, requireLocale, translations } from "../../../lib/translations";
 
 interface FestaPageProps {
   params: Promise<{ locale: string }>;
@@ -98,7 +98,7 @@ function EditionPhotos({ edition, locale }: EditionProps) {
 
 export default async function FestaPage({ params }: FestaPageProps) {
   const { locale: localeParam } = await params;
-  const locale = getLocale(localeParam);
+  const locale = requireLocale(localeParam);
   const t = translations[locale];
   const [featured, ...past] = festaEditions;
   const editionLabel = (year: number) => t.festa.edition.replace("{year}", String(year));

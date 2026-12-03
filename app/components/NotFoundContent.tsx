@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { headers } from "next/headers";
-import Navigation from "./components/Navigation";
-import { localePath } from "../lib/site";
-import { getLocale, translations } from "../lib/translations";
+import Navigation from "./Navigation";
+import { localePath } from "../../lib/site";
+import { type Locale, translations } from "../../lib/translations";
 
-export default async function NotFound() {
-  const locale = getLocale((await headers()).get("x-locale") ?? undefined);
+export default function NotFoundContent({ locale }: { locale: Locale }) {
   const t = translations[locale];
 
   return (
     <main className="min-h-screen bg-[#f8f4ef] text-slate-900">
+      {/* not-found pages can't export metadata; React places this in <head>. */}
+      <title>{`${t.notFound.title} | ${t.brand.name}`}</title>
       <Navigation locale={locale} />
 
       <section className="mx-auto flex max-w-2xl flex-col items-center gap-6 px-6 py-24 text-center">
