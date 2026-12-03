@@ -118,7 +118,7 @@ export const translations: Record<Locale, {
     meta: {
       home: "Ristorante italo-peruviano a Verdello (BG): cucina bergamasca, pizze napoletane e sapori del Perù in un'atmosfera famigliare.",
       menu: "Il menu dell'Hostaria Germoglio a Verdello: casoncelli, risotto, lomo saltado, ají de gallina e dolci della casa.",
-      lunch: "Pranzo di lavoro a Verdello (BG): servizio rapido nei giorni feriali, cucina bergamasca e peruviana, fattura per l'azienda. Chiedi il menu del giorno su WhatsApp.",
+      lunch: "Pranzo di lavoro a Verdello (BG) a €13 con acqua e caffè: servizio rapido nei giorni feriali, cucina bergamasca e peruviana, fattura per l'azienda. Chiedi il menu del giorno su WhatsApp.",
       dinners: "Cene aziendali e cene di Natale a Verdello (BG): menu su misura tra Italia e Perù in una cascina con gli animali. Richiedi un preventivo su WhatsApp.",
       gallery: "Foto dei piatti, della sala e della cucina dell'Hostaria Germoglio a Verdello: sapori italiani e peruviani.",
       festa: "La Festa in cascina dell'Hostaria Germoglio a Verdello: ogni anno tre giorni di festa tra cucina, musica, spettacoli equestri e animali della fattoria.",
@@ -220,7 +220,7 @@ export const translations: Record<Locale, {
       heading: "Pranzo di lavoro",
       intro: "La pausa pranzo a Verdello che non sa di mensa: piatti cucinati dalla nostra cucina, servizio rapido e un ambiente tranquillo per staccare davvero, da soli, con i colleghi o con un cliente.",
       teaser: "Servizio rapido a pranzo nei giorni feriali, per te e per i tuoi colleghi.",
-      price: "Menu pranzo di lavoro: {price}",
+      price: "Menu a {price}, acqua e caffè inclusi",
       mealVouchers: "Accettiamo i buoni pasto",
       features: [
         { title: "Servizio rapido", text: "Sappiamo che la pausa è breve: ti serviamo in fretta, così mangi con calma e rientri in orario." },
@@ -295,7 +295,7 @@ export const translations: Record<Locale, {
     meta: {
       home: "Restaurante ítalo-peruano en Verdello (BG): cocina bergamasca, pizzas napolitanas y sabores de Perú en un ambiente familiar.",
       menu: "El menú de la Hostaria Germoglio en Verdello: casoncelli, risotto, lomo saltado, ají de gallina y postres de la casa.",
-      lunch: "Almuerzo de trabajo en Verdello (BG): servicio rápido entre semana, cocina de Bérgamo y peruana, factura para tu empresa. Pide el menú del día por WhatsApp.",
+      lunch: "Almuerzo de trabajo en Verdello (BG) por €13 con agua y café: servicio rápido entre semana, cocina de Bérgamo y peruana, factura para tu empresa. Pide el menú del día por WhatsApp.",
       dinners: "Cenas de empresa y de Navidad en Verdello (BG): menú a medida entre Italia y Perú en una granja con animales. Pide un presupuesto por WhatsApp.",
       gallery: "Fotos de los platos, el comedor y la cocina de la Hostaria Germoglio en Verdello: sabores italianos y peruanos.",
       festa: "La Festa in cascina de la Hostaria Germoglio en Verdello: cada año tres días de fiesta con comida, música, espectáculos ecuestres y los animales de la granja.",
@@ -397,7 +397,7 @@ export const translations: Record<Locale, {
       heading: "Almuerzo de trabajo",
       intro: "Una pausa para comer en Verdello que no sabe a comedor de empresa: platos de nuestra cocina, servicio rápido y un ambiente tranquilo para desconectar de verdad, solo, con tus compañeros o con un cliente.",
       teaser: "Servicio rápido al mediodía entre semana, para ti y tus compañeros.",
-      price: "Menú de almuerzo de trabajo: {price}",
+      price: "Menú por {price}, agua y café incluidos",
       mealVouchers: "Aceptamos tickets restaurante",
       features: [
         { title: "Servicio rápido", text: "Sabemos que la pausa es corta: te servimos rápido para que comas con calma y vuelvas a tiempo." },
@@ -472,7 +472,7 @@ export const translations: Record<Locale, {
     meta: {
       home: "Italian-Peruvian restaurant in Verdello (BG): Bergamo cuisine, Neapolitan pizzas and the flavors of Peru in a family atmosphere.",
       menu: "The Hostaria Germoglio menu in Verdello: casoncelli, risotto, lomo saltado, ají de gallina and house desserts.",
-      lunch: "Business lunch in Verdello (BG): quick weekday service, Bergamo and Peruvian food, invoices for your company. Ask for today's menu on WhatsApp.",
+      lunch: "Business lunch in Verdello (BG) for €13 with water and coffee: quick weekday service, Bergamo and Peruvian food, invoices for your company. Ask for today's menu on WhatsApp.",
       dinners: "Company and Christmas dinners in Verdello (BG): a tailored Italian-Peruvian menu on a farm with animals. Ask for a quote on WhatsApp.",
       gallery: "Photos of the dishes, dining room and kitchen at Hostaria Germoglio in Verdello: Italian and Peruvian flavors.",
       festa: "Festa in cascina at Hostaria Germoglio in Verdello: a three-day farm party every year with food, music, horse shows and the farm animals.",
@@ -574,7 +574,7 @@ export const translations: Record<Locale, {
       heading: "Business lunch",
       intro: "A lunch break in Verdello that doesn't feel like the canteen: dishes from our own kitchen, quick service and a calm room to properly switch off, alone, with colleagues or with a client.",
       teaser: "Quick weekday lunch service for you and your colleagues.",
-      price: "Business lunch menu: {price}",
+      price: "Set menu {price}, water and coffee included",
       mealVouchers: "Meal vouchers accepted",
       features: [
         { title: "Quick service", text: "We know the break is short: we serve you quickly, so you can eat calmly and be back on time." },

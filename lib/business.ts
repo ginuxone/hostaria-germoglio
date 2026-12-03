@@ -7,8 +7,8 @@ import type { Weekday } from "./translations";
 // leave a value as null (or false) to keep it off the page.
 export const businessOffers = {
   lunch: {
-    // Price of the fixed business lunch, e.g. "€13". null hides it.
-    price: null as string | null,
+    // Price of the fixed business lunch, water and coffee included. null hides it.
+    price: "€13" as string | null,
     // Set to true once meal vouchers (buoni pasto) are accepted.
     acceptsMealVouchers: false,
   },
