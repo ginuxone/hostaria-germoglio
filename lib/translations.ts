@@ -22,6 +22,8 @@ export const localeLabels: Record<Locale, string> = {
 export const pagePaths = {
   home: "",
   menu: "menu",
+  lunch: "pranzo-di-lavoro",
+  dinners: "cene-aziendali",
   gallery: "gallery",
   festa: "festa-in-cascina",
   staff: "staff",
@@ -30,8 +32,8 @@ export const pagePaths = {
 
 export const translations: Record<Locale, {
   brand: { name: string; tagline: string };
-  meta: { home: string; menu: string; gallery: string; festa: string; staff: string; contact: string; imageAlt: string };
-  nav: { home: string; menu: string; gallery: string; festa: string; staff: string; contact: string };
+  meta: { home: string; menu: string; lunch: string; dinners: string; gallery: string; festa: string; staff: string; contact: string; imageAlt: string };
+  nav: { home: string; menu: string; lunch: string; dinners: string; gallery: string; festa: string; staff: string; contact: string };
   hero: { title: string; description: string; button: string };
   about: { heading: string; description: string };
   specialties: { heading: string; items: string[] };
@@ -54,6 +56,37 @@ export const translations: Record<Locale, {
     vatLabel: string;
   };
   notFound: { title: string; description: string; button: string };
+  business: { eyebrow: string; heading: string; more: string; whenHeading: string; invoice: { title: string; text: string } };
+  lunch: {
+    heading: string;
+    intro: string;
+    teaser: string;
+    price: string;
+    mealVouchers: string;
+    features: { title: string; text: string }[];
+    ctaHeading: string;
+    ctaText: string;
+    cta: string;
+    whatsappMessage: string;
+    dinnersLink: string;
+  };
+  dinners: {
+    heading: string;
+    intro: string;
+    teaser: string;
+    occasionsHeading: string;
+    occasions: string[];
+    featuresHeading: string;
+    features: { title: string; text: string }[];
+    stepsHeading: string;
+    steps: { title: string; text: string }[];
+    eveningsNote: string;
+    maxGuests: string;
+    ctaHeading: string;
+    ctaText: string;
+    cta: string;
+    whatsappMessage: string;
+  };
   gallery: {
     heading: string;
     intro: string;
@@ -85,13 +118,15 @@ export const translations: Record<Locale, {
     meta: {
       home: "Ristorante italo-peruviano a Verdello (BG): cucina bergamasca, pizze napoletane e sapori del Perù in un'atmosfera famigliare.",
       menu: "Il menu dell'Hostaria Germoglio a Verdello: casoncelli, risotto, lomo saltado, ají de gallina e dolci della casa.",
+      lunch: "Pranzo di lavoro a Verdello (BG): servizio rapido nei giorni feriali, cucina bergamasca e peruviana, fattura per l'azienda. Chiedi il menu del giorno su WhatsApp.",
+      dinners: "Cene aziendali e cene di Natale a Verdello (BG): menu su misura tra Italia e Perù in una cascina con gli animali. Richiedi un preventivo su WhatsApp.",
       gallery: "Foto dei piatti, della sala e della cucina dell'Hostaria Germoglio a Verdello: sapori italiani e peruviani.",
       festa: "La Festa in cascina dell'Hostaria Germoglio a Verdello: ogni anno tre giorni di festa tra cucina, musica, spettacoli equestri e animali della fattoria.",
       staff: "Conosci Zoila, Jorge, Renato e Martina: la famiglia italo-peruviana e il team dell'Hostaria Germoglio.",
       contact: "Indirizzo, telefono e orari dell'Hostaria Germoglio, Via Solferino 53, Verdello (BG). Prenota su WhatsApp.",
       imageAlt: "La sala dell'Hostaria Germoglio a Verdello, con la chef Zoila",
     },
-    nav: { home: "Home", menu: "Menu", gallery: "Galleria", festa: "Festa in cascina", staff: "Staff", contact: "Contatti" },
+    nav: { home: "Home", menu: "Menu", lunch: "Pranzo di lavoro", dinners: "Cene aziendali", gallery: "Galleria", festa: "Festa in cascina", staff: "Staff", contact: "Contatti" },
     hero: {
       title: "Sapori autentici, atmosfera accogliente",
       description: "Scopri piatti regionali preparati con ingredienti freschi e un servizio famigliare nel cuore di Verdello.",
@@ -174,6 +209,56 @@ export const translations: Record<Locale, {
       footer: "Ti aspettiamo a Hostaria Germoglio.",
       vatLabel: "Partita IVA",
     },
+    business: {
+      eyebrow: "Per le aziende",
+      heading: "Pranzi di lavoro e cene aziendali",
+      more: "Scopri di più",
+      whenHeading: "Quando",
+      invoice: { title: "Fattura per l'azienda", text: "Su richiesta emettiamo fattura intestata alla tua azienda." },
+    },
+    lunch: {
+      heading: "Pranzo di lavoro",
+      intro: "La pausa pranzo a Verdello che non sa di mensa: piatti cucinati dalla nostra cucina, servizio rapido e un ambiente tranquillo per staccare davvero, da soli, con i colleghi o con un cliente.",
+      teaser: "Servizio rapido a pranzo nei giorni feriali, per te e per i tuoi colleghi.",
+      price: "Menu pranzo di lavoro: {price}",
+      mealVouchers: "Accettiamo i buoni pasto",
+      features: [
+        { title: "Servizio rapido", text: "Sappiamo che la pausa è breve: ti serviamo in fretta, così mangi con calma e rientri in orario." },
+        { title: "Cucina di casa", text: "Piatti della tradizione bergamasca e sapori del Perù, preparati dalla chef Zoila e dalla sua cucina." },
+        { title: "Per il tuo team", text: "Venite in gruppo? Scrivici prima: vi prepariamo il tavolo e vi facciamo trovare tutto pronto." },
+      ],
+      ctaHeading: "Cosa c'è oggi?",
+      ctaText: "Scrivici su WhatsApp: ti mandiamo il menu del giorno e ti teniamo il tavolo.",
+      cta: "Chiedi il menu del giorno",
+      whatsappMessage: "Ciao! Vorrei sapere il menu del pranzo di lavoro di oggi.\nNumero di persone: \nOrario: \nNome: ",
+      dinnersLink: "Organizzi una serata con il tuo team? Scopri le cene aziendali",
+    },
+    dinners: {
+      heading: "Cene aziendali",
+      intro: "Cena di Natale, serata di fine anno, team building o cena con i clienti: all'Hostaria Germoglio organizziamo la vostra serata in un ambiente caldo e familiare, con un menu su misura tra Italia e Perù.",
+      teaser: "Cene di Natale, serate con il team e con i clienti, con un menu su misura tra Italia e Perù.",
+      occasionsHeading: "Per ogni occasione",
+      occasions: ["Cene di Natale e di fine anno", "Team building e serate di squadra", "Cene con clienti e fornitori", "Pensionamenti, promozioni e anniversari"],
+      featuresHeading: "Perché sceglierci",
+      features: [
+        { title: "Una cena di cui si parla", text: "Accanto ai classici bergamaschi, i piatti peruviani della chef Zoila: ceviche, lomo saltado, causa rellena. Tutt'altro che la solita cena aziendale." },
+        { title: "Menu su misura", text: "Ti proponiamo un menu completo in base al budget e ai gusti del gruppo, tenendo conto di allergie e intolleranze." },
+        { title: "Una cascina con gli animali", text: "L'Hostaria è circondata da una fattoria: un posto accogliente e diverso dal solito ristorante." },
+        { title: "Un brindisi come si deve", text: "I cocktail della casa preparati da Jorge al bancone e i vini per accompagnare la serata." },
+      ],
+      stepsHeading: "Come funziona",
+      steps: [
+        { title: "Scrivici", text: "Raccontaci data, numero di persone e budget a persona." },
+        { title: "Ti proponiamo il menu", text: "Prepariamo una proposta su misura e la definiamo insieme." },
+        { title: "Pensiamo a tutto noi", text: "La sera della cena trovate il tavolo pronto: dovete solo godervi la serata." },
+      ],
+      eveningsNote: "Ti serve un'altra data o un pranzo aziendale? Scrivici e vediamo insieme cosa si può fare.",
+      maxGuests: "Fino a {n} persone",
+      ctaHeading: "Organizziamo la vostra serata",
+      ctaText: "Ti rispondiamo con una proposta di menu e un preventivo. Per le cene di dicembre ti consigliamo di scriverci con anticipo.",
+      cta: "Richiedi un preventivo su WhatsApp",
+      whatsappMessage: "Ciao! Vorrei un preventivo per una cena aziendale all'Hostaria Germoglio.\nAzienda: \nData: \nNumero di persone: \nBudget a persona: \nPreferenze (italiano, peruviano, misto): \nNome: ",
+    },
     notFound: {
       title: "Pagina non trovata",
       description: "La pagina che cerchi non esiste o è stata spostata.",
@@ -210,13 +295,15 @@ export const translations: Record<Locale, {
     meta: {
       home: "Restaurante ítalo-peruano en Verdello (BG): cocina bergamasca, pizzas napolitanas y sabores de Perú en un ambiente familiar.",
       menu: "El menú de la Hostaria Germoglio en Verdello: casoncelli, risotto, lomo saltado, ají de gallina y postres de la casa.",
+      lunch: "Almuerzo de trabajo en Verdello (BG): servicio rápido entre semana, cocina de Bérgamo y peruana, factura para tu empresa. Pide el menú del día por WhatsApp.",
+      dinners: "Cenas de empresa y de Navidad en Verdello (BG): menú a medida entre Italia y Perú en una granja con animales. Pide un presupuesto por WhatsApp.",
       gallery: "Fotos de los platos, el comedor y la cocina de la Hostaria Germoglio en Verdello: sabores italianos y peruanos.",
       festa: "La Festa in cascina de la Hostaria Germoglio en Verdello: cada año tres días de fiesta con comida, música, espectáculos ecuestres y los animales de la granja.",
       staff: "Conoce a Zoila, Jorge, Renato y Martina: la familia ítalo-peruana y el equipo de la Hostaria Germoglio.",
       contact: "Dirección, teléfono y horario de la Hostaria Germoglio, Via Solferino 53, Verdello (BG). Reserva por WhatsApp.",
       imageAlt: "El comedor de la Hostaria Germoglio en Verdello, con la chef Zoila",
     },
-    nav: { home: "Inicio", menu: "Menú", gallery: "Galería", festa: "Festa in cascina", staff: "Equipo", contact: "Contacto" },
+    nav: { home: "Inicio", menu: "Menú", lunch: "Almuerzo de trabajo", dinners: "Cenas de empresa", gallery: "Galería", festa: "Festa in cascina", staff: "Equipo", contact: "Contacto" },
     hero: {
       title: "Sabores auténticos, ambiente acogedor",
       description: "Descubre platos regionales elaborados con ingredientes frescos y un servicio familiar en el corazón de Verdello.",
@@ -299,6 +386,56 @@ export const translations: Record<Locale, {
       footer: "Te esperamos en Hostaria Germoglio.",
       vatLabel: "P. IVA",
     },
+    business: {
+      eyebrow: "Para empresas",
+      heading: "Almuerzos de trabajo y cenas de empresa",
+      more: "Más información",
+      whenHeading: "Cuándo",
+      invoice: { title: "Factura para tu empresa", text: "Si lo pides, emitimos factura a nombre de tu empresa." },
+    },
+    lunch: {
+      heading: "Almuerzo de trabajo",
+      intro: "Una pausa para comer en Verdello que no sabe a comedor de empresa: platos de nuestra cocina, servicio rápido y un ambiente tranquilo para desconectar de verdad, solo, con tus compañeros o con un cliente.",
+      teaser: "Servicio rápido al mediodía entre semana, para ti y tus compañeros.",
+      price: "Menú de almuerzo de trabajo: {price}",
+      mealVouchers: "Aceptamos tickets restaurante",
+      features: [
+        { title: "Servicio rápido", text: "Sabemos que la pausa es corta: te servimos rápido para que comas con calma y vuelvas a tiempo." },
+        { title: "Cocina casera", text: "Platos de la tradición de Bérgamo y sabores de Perú, preparados por la chef Zoila y su cocina." },
+        { title: "Para tu equipo", text: "¿Venís en grupo? Escríbenos antes: os preparamos la mesa y lo tendremos todo listo." },
+      ],
+      ctaHeading: "¿Qué hay hoy?",
+      ctaText: "Escríbenos por WhatsApp: te mandamos el menú del día y te guardamos la mesa.",
+      cta: "Pide el menú del día",
+      whatsappMessage: "¡Hola! Quisiera saber el menú del almuerzo de trabajo de hoy.\nNúmero de personas: \nHora: \nNombre: ",
+      dinnersLink: "¿Organizas una cena con tu equipo? Descubre las cenas de empresa",
+    },
+    dinners: {
+      heading: "Cenas de empresa",
+      intro: "Cena de Navidad, fiesta de fin de año, team building o cena con clientes: en la Hostaria Germoglio organizamos vuestra velada en un ambiente cálido y familiar, con un menú a medida entre Italia y Perú.",
+      teaser: "Cenas de Navidad, con el equipo o con clientes, con un menú a medida entre Italia y Perú.",
+      occasionsHeading: "Para cada ocasión",
+      occasions: ["Cenas de Navidad y de fin de año", "Team building y noches de equipo", "Cenas con clientes y proveedores", "Jubilaciones, ascensos y aniversarios"],
+      featuresHeading: "Por qué elegirnos",
+      features: [
+        { title: "Una cena de la que se habla", text: "Junto a los clásicos de Bérgamo, los platos peruanos de la chef Zoila: ceviche, lomo saltado, causa rellena. Nada que ver con la típica cena de empresa." },
+        { title: "Menú a medida", text: "Te proponemos un menú completo según el presupuesto y los gustos del grupo, teniendo en cuenta alergias e intolerancias." },
+        { title: "Una granja con animales", text: "La Hostaria está rodeada de una granja: un lugar acogedor y distinto del restaurante de siempre." },
+        { title: "Un buen brindis", text: "Los cócteles de la casa que prepara Jorge en la barra y vinos para acompañar la velada." },
+      ],
+      stepsHeading: "Cómo funciona",
+      steps: [
+        { title: "Escríbenos", text: "Cuéntanos la fecha, el número de personas y el presupuesto por persona." },
+        { title: "Te proponemos el menú", text: "Preparamos una propuesta a medida y la definimos juntos." },
+        { title: "Nosotros nos encargamos", text: "La noche de la cena tendréis la mesa lista: solo tenéis que disfrutar." },
+      ],
+      eveningsNote: "¿Necesitas otra fecha o un almuerzo de empresa? Escríbenos y vemos juntos qué se puede hacer.",
+      maxGuests: "Hasta {n} personas",
+      ctaHeading: "Organizamos vuestra velada",
+      ctaText: "Te respondemos con una propuesta de menú y un presupuesto. Para las cenas de diciembre, te recomendamos escribirnos con antelación.",
+      cta: "Pide un presupuesto por WhatsApp",
+      whatsappMessage: "¡Hola! Quisiera un presupuesto para una cena de empresa en la Hostaria Germoglio.\nEmpresa: \nFecha: \nNúmero de personas: \nPresupuesto por persona: \nPreferencias (italiano, peruano, mixto): \nNombre: ",
+    },
     notFound: {
       title: "Página no encontrada",
       description: "La página que buscas no existe o se ha movido.",
@@ -335,13 +472,15 @@ export const translations: Record<Locale, {
     meta: {
       home: "Italian-Peruvian restaurant in Verdello (BG): Bergamo cuisine, Neapolitan pizzas and the flavors of Peru in a family atmosphere.",
       menu: "The Hostaria Germoglio menu in Verdello: casoncelli, risotto, lomo saltado, ají de gallina and house desserts.",
+      lunch: "Business lunch in Verdello (BG): quick weekday service, Bergamo and Peruvian food, invoices for your company. Ask for today's menu on WhatsApp.",
+      dinners: "Company and Christmas dinners in Verdello (BG): a tailored Italian-Peruvian menu on a farm with animals. Ask for a quote on WhatsApp.",
       gallery: "Photos of the dishes, dining room and kitchen at Hostaria Germoglio in Verdello: Italian and Peruvian flavors.",
       festa: "Festa in cascina at Hostaria Germoglio in Verdello: a three-day farm party every year with food, music, horse shows and the farm animals.",
       staff: "Meet Zoila, Jorge, Renato and Martina: the Italian-Peruvian family and team behind Hostaria Germoglio.",
       contact: "Address, phone and opening hours for Hostaria Germoglio, Via Solferino 53, Verdello (BG). Book a table on WhatsApp.",
       imageAlt: "The dining room at Hostaria Germoglio in Verdello, with chef Zoila",
     },
-    nav: { home: "Home", menu: "Menu", gallery: "Gallery", festa: "Festa in cascina", staff: "Team", contact: "Contact" },
+    nav: { home: "Home", menu: "Menu", lunch: "Business lunch", dinners: "Company dinners", gallery: "Gallery", festa: "Festa in cascina", staff: "Team", contact: "Contact" },
     hero: {
       title: "Authentic flavors, warm atmosphere",
       description: "Discover regional dishes made with fresh ingredients and family-style service in the heart of Verdello.",
@@ -423,6 +562,56 @@ export const translations: Record<Locale, {
       mapTitle: "Find us here",
       footer: "We look forward to welcoming you at Hostaria Germoglio.",
       vatLabel: "VAT no.",
+    },
+    business: {
+      eyebrow: "For companies",
+      heading: "Business lunches and company dinners",
+      more: "Find out more",
+      whenHeading: "When",
+      invoice: { title: "Invoices for your company", text: "On request we issue an invoice made out to your company." },
+    },
+    lunch: {
+      heading: "Business lunch",
+      intro: "A lunch break in Verdello that doesn't feel like the canteen: dishes from our own kitchen, quick service and a calm room to properly switch off, alone, with colleagues or with a client.",
+      teaser: "Quick weekday lunch service for you and your colleagues.",
+      price: "Business lunch menu: {price}",
+      mealVouchers: "Meal vouchers accepted",
+      features: [
+        { title: "Quick service", text: "We know the break is short: we serve you quickly, so you can eat calmly and be back on time." },
+        { title: "Home cooking", text: "Bergamo classics and the flavors of Peru, made by chef Zoila and her kitchen." },
+        { title: "For your team", text: "Coming as a group? Message us first and we'll have your table ready when you arrive." },
+      ],
+      ctaHeading: "What's on today?",
+      ctaText: "Message us on WhatsApp: we'll send you today's menu and hold your table.",
+      cta: "Ask for today's menu",
+      whatsappMessage: "Hi! I'd like to know today's business lunch menu.\nNumber of guests: \nTime: \nName: ",
+      dinnersLink: "Planning an evening with your team? See our company dinners",
+    },
+    dinners: {
+      heading: "Company dinners",
+      intro: "Christmas dinner, end-of-year party, team building or dinner with clients: at Hostaria Germoglio we organize your evening in a warm, family atmosphere, with a tailored menu that brings together Italy and Peru.",
+      teaser: "Christmas dinners, team nights and client dinners with a tailored Italian-Peruvian menu.",
+      occasionsHeading: "For every occasion",
+      occasions: ["Christmas and end-of-year dinners", "Team building and team nights", "Dinners with clients and suppliers", "Retirements, promotions and anniversaries"],
+      featuresHeading: "Why choose us",
+      features: [
+        { title: "A dinner people talk about", text: "Alongside Bergamo classics, chef Zoila's Peruvian dishes: ceviche, lomo saltado, causa rellena. Anything but the usual company dinner." },
+        { title: "A menu made for you", text: "We suggest a full menu based on your budget and the group's tastes, taking allergies and intolerances into account." },
+        { title: "A farm with animals", text: "The Hostaria is surrounded by a working farm: a welcoming place that's different from the usual restaurant." },
+        { title: "A proper toast", text: "House cocktails made by Jorge at the bar, and wines to go with the evening." },
+      ],
+      stepsHeading: "How it works",
+      steps: [
+        { title: "Message us", text: "Tell us the date, the number of guests and your budget per person." },
+        { title: "We suggest a menu", text: "We put together a tailored proposal and finalize it with you." },
+        { title: "We take care of the rest", text: "On the night, your table is ready: all you have to do is enjoy the evening." },
+      ],
+      eveningsNote: "Need another date or a company lunch? Message us and we'll see what we can do.",
+      maxGuests: "Up to {n} guests",
+      ctaHeading: "Let's plan your evening",
+      ctaText: "We'll reply with a menu proposal and a quote. For December dinners, we recommend getting in touch early.",
+      cta: "Ask for a quote on WhatsApp",
+      whatsappMessage: "Hi! I'd like a quote for a company dinner at Hostaria Germoglio.\nCompany: \nDate: \nNumber of guests: \nBudget per person: \nPreferences (Italian, Peruvian, mixed): \nName: ",
     },
     notFound: {
       title: "Page not found",

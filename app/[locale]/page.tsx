@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navigation from "../components/Navigation";
 import { getLocale, translations } from "../../lib/translations";
 import { pageMetadata } from "../../lib/metadata";
-import { phone, whatsappUrl } from "../../lib/site";
+import { localePath, phone, whatsappUrl } from "../../lib/site";
 import { restaurantJsonLd } from "../../lib/structured-data";
 
 interface LocalePageProps {
@@ -102,6 +102,26 @@ export default async function HomePage({ params }: LocalePageProps) {
             <p className="mt-4 text-lg font-semibold text-slate-900">{t.menu.heading}</p>
             <p className="mt-2 text-slate-600">{t.hero.description}</p>
           </article>
+        </div>
+
+        <div className="space-y-4">
+          <div className="space-y-1">
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-700">{t.business.eyebrow}</p>
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-900">{t.business.heading}</h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2">
+            {(["lunch", "dinners"] as const).map((page) => (
+              <Link
+                key={page}
+                href={localePath(locale, page)}
+                className="group rounded-3xl bg-white p-8 shadow-lg shadow-slate-200/40 transition hover:shadow-slate-300/60"
+              >
+                <p className="text-lg font-semibold text-slate-900">{t[page].heading}</p>
+                <p className="mt-2 text-slate-600">{t[page].teaser}</p>
+                <p className="mt-4 text-sm font-semibold text-amber-700 group-hover:underline">{t.business.more} →</p>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
     </main>
