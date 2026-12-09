@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "../globals.css";
 import Footer from "../components/Footer";
+import WhatsappFab from "../components/WhatsappFab";
 import { shareImage, siteUrl } from "../../lib/site";
 import { getLocale, locales, translations } from "../../lib/translations";
 
@@ -51,6 +52,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <body className="min-h-full bg-[#f8f4ef] text-slate-900">
         {children}
         <Footer locale={locale} />
+        <WhatsappFab locale={locale} />
       </body>
     </html>
   );
