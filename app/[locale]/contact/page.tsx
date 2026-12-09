@@ -1,5 +1,6 @@
 import Navigation from "../../components/Navigation";
-import { getLocale, translations } from "../../../lib/translations";
+import JsonLd from "../../components/JsonLd";
+import { requireLocale, translations } from "../../../lib/translations";
 import { pageMetadata } from "../../../lib/metadata";
 import { openingHours, phone, whatsappUrl } from "../../../lib/site";
 
@@ -13,12 +14,13 @@ export function generateMetadata({ params }: ContactPageProps) {
 
 export default async function ContactPage({ params }: ContactPageProps) {
   const { locale: localeParam } = await params;
-  const locale = getLocale(localeParam);
+  const locale = requireLocale(localeParam);
   const t = translations[locale];
 
   return (
     <main className="min-h-screen bg-[#f8f4ef] text-slate-900">
       <Navigation locale={locale} page="contact" />
+      <JsonLd locale={locale} page="contact" />
 
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-10 space-y-3 text-center">

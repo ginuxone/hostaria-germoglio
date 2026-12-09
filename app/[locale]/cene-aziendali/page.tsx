@@ -1,9 +1,11 @@
+import Link from "next/link";
 import Navigation from "../../components/Navigation";
+import JsonLd from "../../components/JsonLd";
 import { FeatureGrid, PhotoStrip, ServiceDays, WhatsappButton } from "../../components/Business";
 import { businessOffers, companyDinnerPhotos, dinnerDays } from "../../../lib/business";
 import { pageMetadata } from "../../../lib/metadata";
-import { whatsappUrl } from "../../../lib/site";
-import { getLocale, translations } from "../../../lib/translations";
+import { localePath, whatsappUrl } from "../../../lib/site";
+import { requireLocale, translations } from "../../../lib/translations";
 
 interface DinnersPageProps {
   params: Promise<{ locale: string }>;
@@ -15,7 +17,7 @@ export function generateMetadata({ params }: DinnersPageProps) {
 
 export default async function DinnersPage({ params }: DinnersPageProps) {
   const { locale: localeParam } = await params;
-  const locale = getLocale(localeParam);
+  const locale = requireLocale(localeParam);
   const t = translations[locale];
   const { maxGuests } = businessOffers.dinners;
   const quoteUrl = whatsappUrl(t.dinners.whatsappMessage);
@@ -23,6 +25,7 @@ export default async function DinnersPage({ params }: DinnersPageProps) {
   return (
     <main className="min-h-screen bg-[#f8f4ef] text-slate-900">
       <Navigation locale={locale} page="dinners" />
+      <JsonLd locale={locale} page="dinners" />
 
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-10 space-y-4 text-center">
@@ -86,6 +89,15 @@ export default async function DinnersPage({ params }: DinnersPageProps) {
           <p className="max-w-2xl text-slate-700">{t.dinners.ctaText}</p>
           <WhatsappButton href={quoteUrl}>{t.dinners.cta}</WhatsappButton>
         </div>
+
+        <p className="mt-10 text-center">
+          <Link
+            href={localePath(locale, "christmas")}
+            className="font-semibold text-amber-700 underline-offset-4 transition hover:text-amber-800 hover:underline"
+          >
+            {t.dinners.christmasLink} →
+          </Link>
+        </p>
       </section>
     </main>
   );

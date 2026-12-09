@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 import type { GalleryCategory } from "./gallery";
 
 export type Locale = "it" | "es" | "en";
@@ -28,12 +30,20 @@ export const pagePaths = {
   festa: "festa-in-cascina",
   staff: "staff",
   contact: "contact",
+  christmas: "pranzo-di-natale",
 } as const;
+
+type PageKey = keyof typeof pagePaths;
 
 export const translations: Record<Locale, {
   brand: { name: string; tagline: string };
-  meta: { home: string; menu: string; lunch: string; dinners: string; gallery: string; festa: string; staff: string; contact: string; imageAlt: string };
-  nav: { home: string; menu: string; lunch: string; dinners: string; gallery: string; festa: string; staff: string; contact: string };
+  // Meta description per page, plus:
+  meta: Record<PageKey, string> & {
+    imageAlt: string;
+    // <title> per page, written for search results: what the page offers and where. The brand name is appended.
+    titles: Record<PageKey, string>;
+  };
+  nav: Record<PageKey, string>;
   hero: { title: string; description: string; button: string };
   about: { heading: string; description: string };
   specialties: { heading: string; items: string[] };
@@ -81,6 +91,7 @@ export const translations: Record<Locale, {
     stepsHeading: string;
     steps: { title: string; text: string }[];
     eveningsNote: string;
+    christmasLink: string;
     maxGuests: string;
     ctaHeading: string;
     ctaText: string;
@@ -96,6 +107,20 @@ export const translations: Record<Locale, {
     previous: string;
     next: string;
     cta: string;
+  };
+  reviews: { eyebrow: string; heading: string; count: string; outOf: string; readOn: string };
+  christmas: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    teaser: string;
+    dateHeading: string;
+    features: { title: string; text: string }[];
+    ctaHeading: string;
+    ctaText: string;
+    cta: string;
+    whatsappMessage: string;
+    dinnersLink: string;
   };
   festa: {
     heading: string;
@@ -121,12 +146,24 @@ export const translations: Record<Locale, {
       lunch: "Pranzo di lavoro a Verdello (BG) a €13 con acqua e caffè: servizio rapido nei giorni feriali, cucina bergamasca e peruviana, fattura per l'azienda. Chiedi il menu del giorno su WhatsApp.",
       dinners: "Cene aziendali e cene di Natale a Verdello (BG): menu su misura tra Italia e Perù, fino a 60 persone, in una cascina con gli animali. Richiedi un preventivo su WhatsApp.",
       gallery: "Foto dei piatti, della sala e della cucina dell'Hostaria Germoglio a Verdello: sapori italiani e peruviani.",
-      festa: "La Festa in cascina dell'Hostaria Germoglio a Verdello: ogni anno tre giorni di festa tra cucina, musica, spettacoli equestri e animali della fattoria.",
+      festa: "Cascina Germoglio in festa, la festa dell'Hostaria Germoglio a Verdello: ogni anno tre giorni di festa tra cucina, musica, spettacoli equestri e animali della fattoria.",
       staff: "Conosci Zoila, Jorge, Renato e Martina: la famiglia italo-peruviana e il team dell'Hostaria Germoglio.",
       contact: "Indirizzo, telefono e orari dell'Hostaria Germoglio, Via Solferino 53, Verdello (BG). Prenota su WhatsApp.",
+      christmas: "Pranzo di Natale a Verdello (BG) all'Hostaria Germoglio: il 25 dicembre cucina bergamasca e peruviana, in famiglia, in una cascina con gli animali. Chiedi menu e prezzo su WhatsApp.",
       imageAlt: "La sala dell'Hostaria Germoglio a Verdello, con la chef Zoila",
+      titles: {
+        home: "Ristorante Italo-Peruviano a Verdello (BG)",
+        menu: "Menu: cucina bergamasca e peruviana",
+        lunch: "Pranzo di lavoro a Verdello (BG)",
+        dinners: "Cene aziendali e di Natale a Verdello (BG)",
+        gallery: "Foto del ristorante a Verdello",
+        festa: "Cascina Germoglio in festa a Verdello (BG)",
+        staff: "Il nostro team: una famiglia italo-peruviana",
+        contact: "Contatti e orari, Via Solferino 53, Verdello",
+        christmas: "Pranzo di Natale a Verdello (BG)",
+      },
     },
-    nav: { home: "Home", menu: "Menu", lunch: "Pranzo di lavoro", dinners: "Cene aziendali", gallery: "Galleria", festa: "Festa in cascina", staff: "Staff", contact: "Contatti" },
+    nav: { home: "Home", menu: "Menu", lunch: "Pranzo di lavoro", dinners: "Cene aziendali", gallery: "Galleria", festa: "Festa in cascina", staff: "Staff", contact: "Contatti", christmas: "Pranzo di Natale" },
     hero: {
       title: "Sapori autentici, atmosfera accogliente",
       description: "Scopri piatti regionali preparati con ingredienti freschi e un servizio famigliare nel cuore di Verdello.",
@@ -233,6 +270,30 @@ export const translations: Record<Locale, {
       whatsappMessage: "Ciao! Vorrei sapere il menu del pranzo di lavoro di oggi.\nNumero di persone: \nOrario: \nNome: ",
       dinnersLink: "Organizzi una serata con il tuo team? Scopri le cene aziendali",
     },
+    reviews: {
+      eyebrow: "Recensioni",
+      heading: "Cosa dicono di noi",
+      count: "{n} recensioni",
+      outOf: "{rating} su 5",
+      readOn: "Leggi le recensioni su {source}",
+    },
+    christmas: {
+      eyebrow: "Natale all'Hostaria",
+      heading: "Pranzo di Natale",
+      intro: "Il 25 dicembre festeggia il Natale con noi: un pranzo in famiglia all'Hostaria Germoglio, con la cucina bergamasca e i sapori del Perù, in un ambiente caldo e accogliente nel cuore di Verdello.",
+      teaser: "Il 25 dicembre a pranzo, in famiglia, con la cucina della casa tra Italia e Perù. Prenota su WhatsApp.",
+      dateHeading: "Quando",
+      features: [
+        { title: "Tra Italia e Perù", text: "La tradizione bergamasca della casa e i sapori del Perù della chef Zoila, per un pranzo delle feste diverso dal solito." },
+        { title: "Per tutta la famiglia", text: "Un ambiente caldo e familiare, circondato dalla cascina con gli animali che i bambini possono andare a trovare." },
+        { title: "Menu e prezzo su richiesta", text: "Scrivici su WhatsApp: ti mandiamo il menu di Natale con il prezzo e ti teniamo il tavolo." },
+      ],
+      ctaHeading: "Prenota il tuo tavolo",
+      ctaText: "I posti per il pranzo di Natale sono limitati: scrivici su WhatsApp per menu, prezzo e prenotazione.",
+      cta: "Chiedi menu e prezzo",
+      whatsappMessage: "Ciao! Vorrei informazioni sul pranzo di Natale del 25 dicembre (menu e prezzo).\nNumero di persone: \nNome: ",
+      dinnersLink: "Organizzi la cena di Natale con i colleghi? Scopri le cene aziendali",
+    },
     dinners: {
       heading: "Cene aziendali",
       intro: "Cena di Natale, serata di fine anno, team building o cena con i clienti: all'Hostaria Germoglio organizziamo la vostra serata in un ambiente caldo e familiare, con un menu su misura tra Italia e Perù.",
@@ -253,6 +314,7 @@ export const translations: Record<Locale, {
         { title: "Pensiamo a tutto noi", text: "La sera della cena trovate il tavolo pronto: dovete solo godervi la serata." },
       ],
       eveningsNote: "Ti serve un'altra data o un pranzo aziendale? Scrivici e vediamo insieme cosa si può fare.",
+      christmasLink: "Il 25 dicembre a pranzo con la famiglia? Scopri il pranzo di Natale",
       maxGuests: "Fino a {n} persone",
       ctaHeading: "Organizziamo la vostra serata",
       ctaText: "Ti rispondiamo con una proposta di menu e un preventivo. Per le cene di dicembre ti consigliamo di scriverci con anticipo.",
@@ -275,7 +337,7 @@ export const translations: Record<Locale, {
       cta: "Ti è venuta fame?",
     },
     festa: {
-      heading: "Festa in cascina",
+      heading: "Cascina Germoglio in festa",
       intro: "Una volta all'anno la cascina che circonda l'Hostaria si riempie di amici, famiglie e bambini: tre giorni di festa all'aria aperta tra buona cucina, musica, spettacoli equestri e gli animali della fattoria.",
       edition: "Edizione {year}",
       editionNumber: "{n}ª edizione",
@@ -287,7 +349,7 @@ export const translations: Record<Locale, {
       photosHeading: "Le foto",
       pastHeading: "Le edizioni passate",
       cta: "Info sulla prossima edizione su WhatsApp",
-      whatsappMessage: "Ciao! Vorrei informazioni sulla prossima edizione della Festa in cascina.\nNome: ",
+      whatsappMessage: "Ciao! Vorrei informazioni sulla prossima edizione di Cascina Germoglio in festa.\nNome: ",
     },
   },
   es: {
@@ -298,12 +360,24 @@ export const translations: Record<Locale, {
       lunch: "Almuerzo de trabajo en Verdello (BG) por €13 con agua y café: servicio rápido entre semana, cocina de Bérgamo y peruana, factura para tu empresa. Pide el menú del día por WhatsApp.",
       dinners: "Cenas de empresa y de Navidad en Verdello (BG): menú a medida entre Italia y Perú, hasta 60 personas, en una granja con animales. Pide un presupuesto por WhatsApp.",
       gallery: "Fotos de los platos, el comedor y la cocina de la Hostaria Germoglio en Verdello: sabores italianos y peruanos.",
-      festa: "La Festa in cascina de la Hostaria Germoglio en Verdello: cada año tres días de fiesta con comida, música, espectáculos ecuestres y los animales de la granja.",
+      festa: "Cascina Germoglio in festa, la fiesta de la Hostaria Germoglio en Verdello: cada año tres días de fiesta con comida, música, espectáculos ecuestres y los animales de la granja.",
       staff: "Conoce a Zoila, Jorge, Renato y Martina: la familia ítalo-peruana y el equipo de la Hostaria Germoglio.",
       contact: "Dirección, teléfono y horario de la Hostaria Germoglio, Via Solferino 53, Verdello (BG). Reserva por WhatsApp.",
+      christmas: "Almuerzo de Navidad en Verdello (BG) en la Hostaria Germoglio: el 25 de diciembre, cocina de Bérgamo y peruana, en familia, en una granja con animales. Pide el menú y el precio por WhatsApp.",
       imageAlt: "El comedor de la Hostaria Germoglio en Verdello, con la chef Zoila",
+      titles: {
+        home: "Restaurante ítalo-peruano en Verdello (BG)",
+        menu: "Menú: cocina de Bérgamo y peruana",
+        lunch: "Almuerzo de trabajo en Verdello (BG)",
+        dinners: "Cenas de empresa y de Navidad en Verdello (BG)",
+        gallery: "Fotos del restaurante en Verdello",
+        festa: "Cascina Germoglio in festa en Verdello (BG)",
+        staff: "Nuestro equipo: una familia ítalo-peruana",
+        contact: "Contacto y horario, Via Solferino 53, Verdello",
+        christmas: "Almuerzo de Navidad en Verdello (BG)",
+      },
     },
-    nav: { home: "Inicio", menu: "Menú", lunch: "Almuerzo de trabajo", dinners: "Cenas de empresa", gallery: "Galería", festa: "Festa in cascina", staff: "Equipo", contact: "Contacto" },
+    nav: { home: "Inicio", menu: "Menú", lunch: "Almuerzo de trabajo", dinners: "Cenas de empresa", gallery: "Galería", festa: "Festa in cascina", staff: "Equipo", contact: "Contacto", christmas: "Almuerzo de Navidad" },
     hero: {
       title: "Sabores auténticos, ambiente acogedor",
       description: "Descubre platos regionales elaborados con ingredientes frescos y un servicio familiar en el corazón de Verdello.",
@@ -410,6 +484,30 @@ export const translations: Record<Locale, {
       whatsappMessage: "¡Hola! Quisiera saber el menú del almuerzo de trabajo de hoy.\nNúmero de personas: \nHora: \nNombre: ",
       dinnersLink: "¿Organizas una cena con tu equipo? Descubre las cenas de empresa",
     },
+    reviews: {
+      eyebrow: "Opiniones",
+      heading: "Lo que dicen de nosotros",
+      count: "{n} opiniones",
+      outOf: "{rating} de 5",
+      readOn: "Lee las opiniones en {source}",
+    },
+    christmas: {
+      eyebrow: "Navidad en la Hostaria",
+      heading: "Almuerzo de Navidad",
+      intro: "El 25 de diciembre celebra la Navidad con nosotros: un almuerzo en familia en la Hostaria Germoglio, con la cocina de Bérgamo y los sabores de Perú, en un ambiente cálido y acogedor en el corazón de Verdello.",
+      teaser: "El 25 de diciembre al mediodía, en familia, con la cocina de la casa entre Italia y Perú. Reserva por WhatsApp.",
+      dateHeading: "Cuándo",
+      features: [
+        { title: "Entre Italia y Perú", text: "La tradición bergamasca de la casa y los sabores peruanos de la chef Zoila, para un almuerzo de fiesta diferente." },
+        { title: "Para toda la familia", text: "Un ambiente cálido y familiar, rodeado por la granja con los animales que los niños pueden visitar." },
+        { title: "Menú y precio a petición", text: "Escríbenos por WhatsApp: te enviamos el menú de Navidad con el precio y te guardamos la mesa." },
+      ],
+      ctaHeading: "Reserva tu mesa",
+      ctaText: "Las plazas para el almuerzo de Navidad son limitadas: escríbenos por WhatsApp para el menú, el precio y la reserva.",
+      cta: "Pide menú y precio",
+      whatsappMessage: "¡Hola! Quisiera información sobre el almuerzo de Navidad del 25 de diciembre (menú y precio).\nNúmero de personas: \nNombre: ",
+      dinnersLink: "¿Organizas la cena de Navidad con tus compañeros? Descubre las cenas de empresa",
+    },
     dinners: {
       heading: "Cenas de empresa",
       intro: "Cena de Navidad, fiesta de fin de año, team building o cena con clientes: en la Hostaria Germoglio organizamos vuestra velada en un ambiente cálido y familiar, con un menú a medida entre Italia y Perú.",
@@ -430,6 +528,7 @@ export const translations: Record<Locale, {
         { title: "Nosotros nos encargamos", text: "La noche de la cena tendréis la mesa lista: solo tenéis que disfrutar." },
       ],
       eveningsNote: "¿Necesitas otra fecha o un almuerzo de empresa? Escríbenos y vemos juntos qué se puede hacer.",
+      christmasLink: "¿El 25 de diciembre al mediodía en familia? Descubre el almuerzo de Navidad",
       maxGuests: "Hasta {n} personas",
       ctaHeading: "Organizamos vuestra velada",
       ctaText: "Te respondemos con una propuesta de menú y un presupuesto. Para las cenas de diciembre, te recomendamos escribirnos con antelación.",
@@ -452,7 +551,7 @@ export const translations: Record<Locale, {
       cta: "¿Se te abrió el apetito?",
     },
     festa: {
-      heading: "Festa in cascina",
+      heading: "Cascina Germoglio in festa",
       intro: "Una vez al año la granja que rodea la Hostaria se llena de amigos, familias y niños: tres días de fiesta al aire libre con buena comida, música, espectáculos ecuestres y los animales de la granja.",
       edition: "Edición {year}",
       editionNumber: "{n}.ª edición",
@@ -464,7 +563,7 @@ export const translations: Record<Locale, {
       photosHeading: "Las fotos",
       pastHeading: "Ediciones anteriores",
       cta: "Info sobre la próxima edición por WhatsApp",
-      whatsappMessage: "¡Hola! Quisiera información sobre la próxima edición de la Festa in cascina.\nNombre: ",
+      whatsappMessage: "¡Hola! Quisiera información sobre la próxima edición de Cascina Germoglio in festa.\nNombre: ",
     },
   },
   en: {
@@ -475,12 +574,24 @@ export const translations: Record<Locale, {
       lunch: "Business lunch in Verdello (BG) for €13 with water and coffee: quick weekday service, Bergamo and Peruvian food, invoices for your company. Ask for today's menu on WhatsApp.",
       dinners: "Company and Christmas dinners in Verdello (BG): a tailored Italian-Peruvian menu for up to 60 guests, on a farm with animals. Ask for a quote on WhatsApp.",
       gallery: "Photos of the dishes, dining room and kitchen at Hostaria Germoglio in Verdello: Italian and Peruvian flavors.",
-      festa: "Festa in cascina at Hostaria Germoglio in Verdello: a three-day farm party every year with food, music, horse shows and the farm animals.",
+      festa: "Cascina Germoglio in festa at Hostaria Germoglio in Verdello: a three-day farm party every year with food, music, horse shows and the farm animals.",
       staff: "Meet Zoila, Jorge, Renato and Martina: the Italian-Peruvian family and team behind Hostaria Germoglio.",
       contact: "Address, phone and opening hours for Hostaria Germoglio, Via Solferino 53, Verdello (BG). Book a table on WhatsApp.",
+      christmas: "Christmas lunch in Verdello (BG) at Hostaria Germoglio: on 25 December, Bergamo and Peruvian cooking with the family, on a farm with animals. Ask for the menu and price on WhatsApp.",
       imageAlt: "The dining room at Hostaria Germoglio in Verdello, with chef Zoila",
+      titles: {
+        home: "Italian-Peruvian restaurant in Verdello (BG)",
+        menu: "Menu: Bergamo and Peruvian dishes",
+        lunch: "Business lunch in Verdello (BG)",
+        dinners: "Company and Christmas dinners in Verdello (BG)",
+        gallery: "Restaurant photos in Verdello",
+        festa: "Cascina Germoglio in festa, Verdello (BG)",
+        staff: "Our team: an Italian-Peruvian family",
+        contact: "Contact and opening hours, Verdello (BG)",
+        christmas: "Christmas lunch in Verdello (BG)",
+      },
     },
-    nav: { home: "Home", menu: "Menu", lunch: "Business lunch", dinners: "Company dinners", gallery: "Gallery", festa: "Festa in cascina", staff: "Team", contact: "Contact" },
+    nav: { home: "Home", menu: "Menu", lunch: "Business lunch", dinners: "Company dinners", gallery: "Gallery", festa: "Festa in cascina", staff: "Team", contact: "Contact", christmas: "Christmas lunch" },
     hero: {
       title: "Authentic flavors, warm atmosphere",
       description: "Discover regional dishes made with fresh ingredients and family-style service in the heart of Verdello.",
@@ -587,6 +698,30 @@ export const translations: Record<Locale, {
       whatsappMessage: "Hi! I'd like to know today's business lunch menu.\nNumber of guests: \nTime: \nName: ",
       dinnersLink: "Planning an evening with your team? See our company dinners",
     },
+    reviews: {
+      eyebrow: "Reviews",
+      heading: "What our guests say",
+      count: "{n} reviews",
+      outOf: "{rating} out of 5",
+      readOn: "Read the reviews on {source}",
+    },
+    christmas: {
+      eyebrow: "Christmas at the Hostaria",
+      heading: "Christmas lunch",
+      intro: "Celebrate Christmas Day with us: a family lunch at Hostaria Germoglio on 25 December, with Bergamo cooking and the flavors of Peru, in a warm, welcoming setting in the heart of Verdello.",
+      teaser: "Lunch with the family on 25 December, with our Italian-Peruvian home cooking. Book on WhatsApp.",
+      dateHeading: "When",
+      features: [
+        { title: "Italy meets Peru", text: "The house's Bergamo traditions and chef Zoila's Peruvian flavors, for a holiday lunch that's a little different." },
+        { title: "For the whole family", text: "A warm, family atmosphere, surrounded by the farm and its animals that children can visit." },
+        { title: "Menu and price on request", text: "Message us on WhatsApp: we'll send you the Christmas menu and price and hold your table." },
+      ],
+      ctaHeading: "Book your table",
+      ctaText: "Seats for Christmas lunch are limited: message us on WhatsApp for the menu, the price and to book.",
+      cta: "Ask for the menu and price",
+      whatsappMessage: "Hi! I'd like information about Christmas lunch on 25 December (menu and price).\nNumber of people: \nName: ",
+      dinnersLink: "Planning a Christmas dinner with your team? See our company dinners",
+    },
     dinners: {
       heading: "Company dinners",
       intro: "Christmas dinner, end-of-year party, team building or dinner with clients: at Hostaria Germoglio we organize your evening in a warm, family atmosphere, with a tailored menu that brings together Italy and Peru.",
@@ -607,6 +742,7 @@ export const translations: Record<Locale, {
         { title: "We take care of the rest", text: "On the night, your table is ready: all you have to do is enjoy the evening." },
       ],
       eveningsNote: "Need another date or a company lunch? Message us and we'll see what we can do.",
+      christmasLink: "Lunch with the family on 25 December? See our Christmas lunch",
       maxGuests: "Up to {n} guests",
       ctaHeading: "Let's plan your evening",
       ctaText: "We'll reply with a menu proposal and a quote. For December dinners, we recommend getting in touch early.",
@@ -629,7 +765,7 @@ export const translations: Record<Locale, {
       cta: "Feeling hungry?",
     },
     festa: {
-      heading: "Festa in cascina",
+      heading: "Cascina Germoglio in festa",
       intro: "Once a year the farm around the Hostaria fills up with friends, families and children: a three-day outdoor party with good food, music, horse shows and the farm animals.",
       edition: "{year} edition",
       editionNumber: "Edition no. {n}",
@@ -641,10 +777,16 @@ export const translations: Record<Locale, {
       photosHeading: "Photos",
       pastHeading: "Past editions",
       cta: "Info on the next edition via WhatsApp",
-      whatsappMessage: "Hi! I'd like some information about the next Festa in cascina.\nName: ",
+      whatsappMessage: "Hi! I'd like some information about the next Cascina Germoglio in festa.\nName: ",
     },
   },
 };
+
+// For pages: the URL's locale, or a 404 for any other value (e.g. /fr/menu).
+export function requireLocale(value: string): Locale {
+  if (!(locales as readonly string[]).includes(value)) notFound();
+  return value as Locale;
+}
 
 export function getLocale(value: string | string[] | undefined): Locale {
   if (typeof value !== "string") return "it";

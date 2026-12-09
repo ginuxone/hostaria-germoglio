@@ -6,7 +6,8 @@ export default function Footer({ locale }: { locale: Locale }) {
   const t = translations[locale];
 
   return (
-    <footer className="border-t border-slate-200 bg-white/90 py-6 backdrop-blur-sm">
+    // Extra bottom padding keeps the content clear of the floating WhatsApp button.
+    <footer className="border-t border-slate-200 bg-white/90 pt-6 pb-24 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 text-slate-700 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
           <Image src="/logo-mark.svg" alt="" width={37} height={40} className="h-10 w-auto" />

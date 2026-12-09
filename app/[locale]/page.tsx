@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import Navigation from "../components/Navigation";
-import { getLocale, translations } from "../../lib/translations";
+import JsonLd from "../components/JsonLd";
+import Reviews from "../components/Reviews";
+import { requireLocale, translations } from "../../lib/translations";
 import { pageMetadata } from "../../lib/metadata";
 import { localePath, phone, whatsappUrl } from "../../lib/site";
-import { restaurantJsonLd } from "../../lib/structured-data";
+import { formatChristmasDate } from "../../lib/christmas";
 
 interface LocalePageProps {
   params: Promise<{ locale: string }>;
@@ -16,15 +18,11 @@ export function generateMetadata({ params }: LocalePageProps) {
 
 export default async function HomePage({ params }: LocalePageProps) {
   const { locale: localeParam } = await params;
-  const locale = getLocale(localeParam);
+  const locale = requireLocale(localeParam);
   const t = translations[locale];
 
   return (
     <main className="relative isolate min-h-screen bg-[#f8f4ef] text-slate-900">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: restaurantJsonLd(locale) }}
-      />
       <Image
         src="/images/background.jpg"
         alt=""
@@ -39,6 +37,7 @@ export default async function HomePage({ params }: LocalePageProps) {
         className="absolute inset-0 -z-10 bg-[#f8f4ef]/60 lg:bg-transparent lg:bg-linear-to-r lg:from-[#f8f4ef]/95 lg:via-[#f8f4ef]/65 lg:to-[#f8f4ef]/10"
       />
       <Navigation locale={locale} page="home" />
+      <JsonLd locale={locale} page="home" />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-6 py-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
         <div className="space-y-6">
@@ -84,6 +83,20 @@ export default async function HomePage({ params }: LocalePageProps) {
       </section>
 
       <section className="mx-auto max-w-6xl space-y-8 px-6 pb-16">
+        <Link
+          href={localePath(locale, "christmas")}
+          className="group block rounded-3xl bg-white p-8 shadow-lg shadow-slate-200/40 transition hover:shadow-slate-300/60"
+        >
+          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-700">{t.christmas.eyebrow}</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
+            {t.christmas.heading} · {formatChristmasDate(locale)}
+          </h2>
+          <p className="mt-2 text-slate-600">{t.christmas.teaser}</p>
+          <p className="mt-4 text-sm font-semibold text-amber-700 group-hover:underline">{t.business.more} →</p>
+        </Link>
+
+        <Reviews locale={locale} />
+
         <div className="grid gap-6 lg:grid-cols-3">
           <article className="rounded-3xl bg-white p-8 shadow-lg shadow-slate-200/40">
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">{t.nav.contact}</p>

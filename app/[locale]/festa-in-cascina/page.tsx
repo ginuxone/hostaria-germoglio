@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Navigation from "../../components/Navigation";
+import JsonLd from "../../components/JsonLd";
 import {
   type FestaEdition,
   type FestaPhoto,
@@ -9,7 +10,7 @@ import {
 } from "../../../lib/festa";
 import { pageMetadata } from "../../../lib/metadata";
 import { whatsappUrl } from "../../../lib/site";
-import { type Locale, getLocale, translations } from "../../../lib/translations";
+import { type Locale, requireLocale, translations } from "../../../lib/translations";
 
 interface FestaPageProps {
   params: Promise<{ locale: string }>;
@@ -97,7 +98,7 @@ function EditionPhotos({ edition, locale }: EditionProps) {
 
 export default async function FestaPage({ params }: FestaPageProps) {
   const { locale: localeParam } = await params;
-  const locale = getLocale(localeParam);
+  const locale = requireLocale(localeParam);
   const t = translations[locale];
   const [featured, ...past] = festaEditions;
   const editionLabel = (year: number) => t.festa.edition.replace("{year}", String(year));
@@ -105,6 +106,7 @@ export default async function FestaPage({ params }: FestaPageProps) {
   return (
     <main className="min-h-screen bg-[#f8f4ef] text-slate-900">
       <Navigation locale={locale} page="festa" />
+      <JsonLd locale={locale} page="festa" />
 
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-10 space-y-3 text-center">

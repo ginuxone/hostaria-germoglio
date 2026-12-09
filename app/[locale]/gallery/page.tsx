@@ -1,9 +1,10 @@
 import Gallery from "../../components/Gallery";
 import Navigation from "../../components/Navigation";
+import JsonLd from "../../components/JsonLd";
 import { galleryCategories, galleryImages } from "../../../lib/gallery";
 import { pageMetadata } from "../../../lib/metadata";
 import { whatsappUrl } from "../../../lib/site";
-import { getLocale, translations } from "../../../lib/translations";
+import { requireLocale, translations } from "../../../lib/translations";
 
 interface GalleryPageProps {
   params: Promise<{ locale: string }>;
@@ -15,12 +16,13 @@ export function generateMetadata({ params }: GalleryPageProps) {
 
 export default async function GalleryPage({ params }: GalleryPageProps) {
   const { locale: localeParam } = await params;
-  const locale = getLocale(localeParam);
+  const locale = requireLocale(localeParam);
   const t = translations[locale];
 
   return (
     <main className="min-h-screen bg-[#f8f4ef] text-slate-900">
       <Navigation locale={locale} page="gallery" />
+      <JsonLd locale={locale} page="gallery" />
 
       <section className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-8 space-y-3 text-center">
