@@ -108,6 +108,7 @@ export const translations: Record<Locale, {
     next: string;
     cta: string;
   };
+  reviews: { eyebrow: string; heading: string; count: string; outOf: string; readOn: string };
   christmas: {
     eyebrow: string;
     heading: string;
@@ -268,6 +269,13 @@ export const translations: Record<Locale, {
       cta: "Chiedi il menu del giorno",
       whatsappMessage: "Ciao! Vorrei sapere il menu del pranzo di lavoro di oggi.\nNumero di persone: \nOrario: \nNome: ",
       dinnersLink: "Organizzi una serata con il tuo team? Scopri le cene aziendali",
+    },
+    reviews: {
+      eyebrow: "Recensioni",
+      heading: "Cosa dicono di noi",
+      count: "{n} recensioni",
+      outOf: "{rating} su 5",
+      readOn: "Leggi le recensioni su {source}",
     },
     christmas: {
       eyebrow: "Natale all'Hostaria",
@@ -476,6 +484,13 @@ export const translations: Record<Locale, {
       whatsappMessage: "¡Hola! Quisiera saber el menú del almuerzo de trabajo de hoy.\nNúmero de personas: \nHora: \nNombre: ",
       dinnersLink: "¿Organizas una cena con tu equipo? Descubre las cenas de empresa",
     },
+    reviews: {
+      eyebrow: "Opiniones",
+      heading: "Lo que dicen de nosotros",
+      count: "{n} opiniones",
+      outOf: "{rating} de 5",
+      readOn: "Lee las opiniones en {source}",
+    },
     christmas: {
       eyebrow: "Navidad en la Hostaria",
       heading: "Almuerzo de Navidad",
@@ -682,6 +697,13 @@ export const translations: Record<Locale, {
       cta: "Ask for today's menu",
       whatsappMessage: "Hi! I'd like to know today's business lunch menu.\nNumber of guests: \nTime: \nName: ",
       dinnersLink: "Planning an evening with your team? See our company dinners",
+    },
+    reviews: {
+      eyebrow: "Reviews",
+      heading: "What our guests say",
+      count: "{n} reviews",
+      outOf: "{rating} out of 5",
+      readOn: "Read the reviews on {source}",
     },
     christmas: {
       eyebrow: "Christmas at the Hostaria",

@@ -39,6 +39,7 @@ export function whatsappUrl(message: string): string {
 export const socialLinks: { label: string; href: string | null }[] = [
   { label: "Instagram", href: "https://www.instagram.com/hostariagermoglioverdello/" },
   { label: "Facebook", href: "https://www.facebook.com/HostariaGermoglioVerdello/" },
+  { label: "Tripadvisor", href: "https://www.tripadvisor.it/Restaurant_Review-g1972437-d10746706-Reviews-Hostaria_Germoglio-Verdello_Province_of_Bergamo_Lombardy.html" },
   // Set to the restaurant's profile URL to show the link.
   { label: "TikTok", href: null },
 ];

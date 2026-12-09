@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Navigation from "../components/Navigation";
 import JsonLd from "../components/JsonLd";
+import Reviews from "../components/Reviews";
 import { requireLocale, translations } from "../../lib/translations";
 import { pageMetadata } from "../../lib/metadata";
 import { localePath, phone, whatsappUrl } from "../../lib/site";
@@ -93,6 +94,8 @@ export default async function HomePage({ params }: LocalePageProps) {
           <p className="mt-2 text-slate-600">{t.christmas.teaser}</p>
           <p className="mt-4 text-sm font-semibold text-amber-700 group-hover:underline">{t.business.more} →</p>
         </Link>
+
+        <Reviews locale={locale} />
 
         <div className="grid gap-6 lg:grid-cols-3">
           <article className="rounded-3xl bg-white p-8 shadow-lg shadow-slate-200/40">
