@@ -1,3 +1,4 @@
+import { christmasLunch, christmasPhotos } from "./christmas";
 import { festaEditions } from "./festa";
 import { type Locale, translations } from "./translations";
 import { address, localePath, openingHours, phone, shareImage, siteUrl, socialLinks, type Page } from "./site";
@@ -72,6 +73,18 @@ function breadcrumbs(locale: Locale, page: Page) {
   };
 }
 
+// Events are only described until they end. Pages are built at deploy
+// time, so this is checked against the build date.
+function isUpcoming(lastDay: string): boolean {
+  return lastDay >= new Date().toISOString().slice(0, 10);
+}
+
+const eventBasics = {
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  organizer: { "@id": restaurantId },
+};
+
 // "€14" or "€ 8,50" → "8.50"; null when the text holds no number.
 function priceValue(text: string): string | null {
   const match = text.replace(",", ".").match(/\d+(\.\d+)?/);
@@ -102,31 +115,51 @@ function menu(locale: Locale) {
   };
 }
 
-// The featured (newest) edition of the Festa in cascina, once its date is set.
+// The featured (newest) edition of Cascina Germoglio in festa, once its date is set.
 function festaEvent(locale: Locale) {
   const edition = festaEditions[0];
-  if (!edition?.start) return null;
+  if (!edition?.start || !isUpcoming(edition.end ?? edition.start)) return null;
   const t = translations[locale];
   const url = absolute(localePath(locale, "festa"));
 
   return {
     "@type": "Event",
     "@id": `${url}#festa-${edition.year}`,
-    name: `${t.festa.heading} ${edition.year} · ${t.brand.name}`,
+    name: `${t.festa.heading} ${edition.year}`,
     description: edition.description[locale],
     url,
     inLanguage: locale,
     startDate: edition.start,
     endDate: edition.end ?? edition.start,
-    eventStatus: "https://schema.org/EventScheduled",
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    ...eventBasics,
     location: { "@type": "Place", name: `Cascina Germoglio, ${address.city}`, address: postalAddress },
     image: absolute(edition.flyer?.src ?? shareImage.url),
-    organizer: { "@id": restaurantId },
     ...(edition.freeEntry && {
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", availability: "https://schema.org/InStock", url },
     }),
+  };
+}
+
+// The Christmas lunch at the restaurant, until the day has passed.
+function christmasEvent(locale: Locale) {
+  const { date } = christmasLunch;
+  if (!isUpcoming(date)) return null;
+  const t = translations[locale];
+  const url = absolute(localePath(locale, "christmas"));
+
+  return {
+    "@type": "FoodEvent",
+    "@id": `${url}#christmas-${date.slice(0, 4)}`,
+    name: `${t.christmas.heading} ${date.slice(0, 4)} · ${t.brand.name}`,
+    description: t.meta.christmas,
+    url,
+    inLanguage: locale,
+    startDate: date,
+    endDate: date,
+    ...eventBasics,
+    location: { "@type": "Place", name: t.brand.name, address: postalAddress },
+    image: absolute(christmasPhotos[0].src),
   };
 }
 
@@ -137,6 +170,7 @@ export function pageJsonLd(locale: Locale, page: Page): string {
     page !== "home" && breadcrumbs(locale, page),
     page === "menu" && menu(locale),
     page === "festa" && festaEvent(locale),
+    page === "christmas" && christmasEvent(locale),
   ].filter(Boolean);
 
   // Escape "<" so the payload can't close the surrounding <script> tag.

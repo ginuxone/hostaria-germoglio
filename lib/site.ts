@@ -50,9 +50,18 @@ export function localePath(locale: Locale, page: Page): string {
   return path ? `/${locale}/${path}` : `/${locale}`;
 }
 
+// Pages in the menu bar. Seasonal pages (the Christmas lunch) are linked
+// from the home page instead.
+export const navPages = (Object.keys(pagePaths) as Page[]).filter((page) => page !== "christmas");
+
+// Remembers the language a visitor picked, so "/" sends them back to it.
+export const localeCookie = "NEXT_LOCALE";
+
 export function languageAlternates(page: Page): Record<string, string> {
   return {
     ...Object.fromEntries(locales.map((locale) => [locale, localePath(locale, page)])),
-    "x-default": localePath("it", page),
+    // "/" sends each visitor to their own language (see proxy.ts); other
+    // pages fall back to Italian.
+    "x-default": page === "home" ? "/" : localePath("it", page),
   };
 }

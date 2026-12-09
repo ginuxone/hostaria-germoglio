@@ -30,10 +30,8 @@ export async function generateMetadata({ params }: Omit<LocaleLayoutProps, "chil
 
   return {
     metadataBase: new URL(siteUrl),
-    title: {
-      default: t.brand.name,
-      template: `%s | ${t.brand.name}`,
-    },
+    // Pages set their own full title; this is the fallback.
+    title: t.brand.name,
     description: t.meta.home,
     openGraph: {
       type: "website",

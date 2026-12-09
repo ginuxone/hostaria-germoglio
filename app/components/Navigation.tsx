@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Locale, localeLabels, pagePaths, translations } from "../../lib/translations";
-import { localePath } from "../../lib/site";
+import { localeCookie, localePath, navPages } from "../../lib/site";
 
 interface NavigationProps {
     locale: Locale;
@@ -19,6 +19,8 @@ export default function Navigation({ locale, page }: NavigationProps) {
 
     const handleLocaleChange = (event: ChangeEvent<HTMLSelectElement>) => {
         const nextLocale = event.target.value as Locale;
+        // Remembered for a year, so visiting "/" brings them back to it.
+        document.cookie = `${localeCookie}=${nextLocale}; path=/; max-age=31536000; samesite=lax`;
         router.push(localePath(nextLocale, page ?? "home"));
     };
 
@@ -33,7 +35,7 @@ export default function Navigation({ locale, page }: NavigationProps) {
                 </Link>
 
                 <nav className="order-last flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-slate-600 sm:order-none sm:w-auto">
-                    {(Object.keys(pagePaths) as Array<keyof typeof pagePaths>).map((key) => (
+                    {navPages.map((key) => (
                         <Link
                             key={key}
                             href={localePath(locale, key)}

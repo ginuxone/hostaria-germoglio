@@ -1,9 +1,10 @@
+import Link from "next/link";
 import Navigation from "../../components/Navigation";
 import JsonLd from "../../components/JsonLd";
 import { FeatureGrid, PhotoStrip, ServiceDays, WhatsappButton } from "../../components/Business";
 import { businessOffers, companyDinnerPhotos, dinnerDays } from "../../../lib/business";
 import { pageMetadata } from "../../../lib/metadata";
-import { whatsappUrl } from "../../../lib/site";
+import { localePath, whatsappUrl } from "../../../lib/site";
 import { requireLocale, translations } from "../../../lib/translations";
 
 interface DinnersPageProps {
@@ -88,6 +89,15 @@ export default async function DinnersPage({ params }: DinnersPageProps) {
           <p className="max-w-2xl text-slate-700">{t.dinners.ctaText}</p>
           <WhatsappButton href={quoteUrl}>{t.dinners.cta}</WhatsappButton>
         </div>
+
+        <p className="mt-10 text-center">
+          <Link
+            href={localePath(locale, "christmas")}
+            className="font-semibold text-amber-700 underline-offset-4 transition hover:text-amber-800 hover:underline"
+          >
+            {t.dinners.christmasLink} →
+          </Link>
+        </p>
       </section>
     </main>
   );

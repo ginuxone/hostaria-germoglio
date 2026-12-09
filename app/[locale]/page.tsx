@@ -5,6 +5,7 @@ import JsonLd from "../components/JsonLd";
 import { requireLocale, translations } from "../../lib/translations";
 import { pageMetadata } from "../../lib/metadata";
 import { localePath, phone, whatsappUrl } from "../../lib/site";
+import { formatChristmasDate } from "../../lib/christmas";
 
 interface LocalePageProps {
   params: Promise<{ locale: string }>;
@@ -81,6 +82,18 @@ export default async function HomePage({ params }: LocalePageProps) {
       </section>
 
       <section className="mx-auto max-w-6xl space-y-8 px-6 pb-16">
+        <Link
+          href={localePath(locale, "christmas")}
+          className="group block rounded-3xl bg-white p-8 shadow-lg shadow-slate-200/40 transition hover:shadow-slate-300/60"
+        >
+          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-700">{t.christmas.eyebrow}</p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-900">
+            {t.christmas.heading} · {formatChristmasDate(locale)}
+          </h2>
+          <p className="mt-2 text-slate-600">{t.christmas.teaser}</p>
+          <p className="mt-4 text-sm font-semibold text-amber-700 group-hover:underline">{t.business.more} →</p>
+        </Link>
+
         <div className="grid gap-6 lg:grid-cols-3">
           <article className="rounded-3xl bg-white p-8 shadow-lg shadow-slate-200/40">
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">{t.nav.contact}</p>

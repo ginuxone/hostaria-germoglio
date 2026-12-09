@@ -1,11 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // The site lives under a locale prefix; Italian is the default. These old
-  // or bare URLs redirect permanently (308) so links to them keep their value.
+  // Old Italian URLs from before the site had a locale prefix redirect
+  // permanently (308) so links to them keep their value. "/" picks the
+  // visitor's language instead: see proxy.ts.
   async redirects() {
     return [
-      { source: "/", destination: "/it", permanent: true },
       { source: "/menu", destination: "/it/menu", permanent: true },
       { source: "/staff", destination: "/it/staff", permanent: true },
       { source: "/contact", destination: "/it/contact", permanent: true },
