@@ -3,12 +3,14 @@ import { type Locale, translations } from "../../lib/translations";
 
 const numberLocales: Record<Locale, string> = { it: "it-IT", es: "es-ES", en: "en-GB" };
 
+// Five grey stars with gold ones on top, cut to the exact rating (4.5 → 90%).
 function Stars({ rating, label }: { rating: number; label: string }) {
-  const full = Math.round(rating);
   return (
-    <span role="img" aria-label={label} className="tracking-tight text-amber-500">
-      {"★".repeat(full)}
-      <span className="text-slate-300">{"★".repeat(5 - full)}</span>
+    <span role="img" aria-label={label} className="relative inline-block tracking-tight text-slate-300">
+      ★★★★★
+      <span aria-hidden className="absolute inset-y-0 left-0 overflow-hidden text-amber-500" style={{ width: `${(rating / 5) * 100}%` }}>
+        ★★★★★
+      </span>
     </span>
   );
 }
